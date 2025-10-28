@@ -1,0 +1,22 @@
+sudo systemctl stop mysql
+
+sudo mysqld_safe --skip-grant-tables --skip-networking & 
+
+# or if mysqld_safe not available:
+
+sudo /usr/sbin/mysqld --skip-grant-tables --skip-networking &
+
+mysql -u root
+
+FLUSH PRIVILEGES;
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'NewStrongPassword!';
+
+# OLD version
+UPDATE mysql.user SET authentication_string = PASSWORD('NewStrongPassword!') WHERE User='root' AND Host='localhost';
+FLUSH PRIVILEGES;
+
+sudo pkill mysqld
+sudo systemctl start mysql
+
+mysql -u root -p
+# enter NewStrongPassword!
